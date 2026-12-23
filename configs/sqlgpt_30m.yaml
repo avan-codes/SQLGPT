@@ -1,0 +1,46 @@
+# SQLGPT-30M model configuration
+# Verified from checkpoint state_dict (30M_inst.pt / 30M_pretrained_e5.pt)
+model:
+  variant: "30M"
+  vocab_size: 50257
+  context_length: 512
+  emb_dim: 512
+  n_heads: 8
+  n_layers: 8
+  drop_rate: 0.1
+  qkv_bias: false
+
+training:
+  dataset: "shahrukhkhan/wikisql (train.csv)"
+  subset_limit: 40000
+  use_spider: true
+  instruction_tuning: true
+  curriculum: true
+  batch_size: 8
+  grad_accum_steps: 4
+  learning_rate: 0.0005
+  ft_learning_rate: 0.0002
+  spider_learning_rate: 0.0001
+  weight_decay: 0.1
+  label_smoothing: 0.1
+  warmup_steps: 500
+  lr_decay_style: "cosine"
+  num_epochs: 10
+  ft_epochs: 10
+  spider_epochs: 3
+  early_stop_patience: 3
+  use_amp: true
+
+generation:
+  max_new_tokens: 60
+  temperature: 0.7
+  top_k: 50
+  top_p: null
+  beam_size: 4
+  eos_token_id: 50256
+  pad_token_id: 50256
+  repetition_penalty: 1.0
+
+checkpoint:
+  final_schema_keys: ["m", "c", "r"]
+  epoch_schema_keys: ["m", "o", "sc", "e", "tr", "val"]

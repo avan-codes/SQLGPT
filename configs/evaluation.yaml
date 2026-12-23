@@ -1,0 +1,55 @@
+# SQLGPT evaluation configuration
+# Identical conditions are applied to every checkpoint for fair comparison.
+
+evaluation:
+  # Held-out test set
+  test_set: "local held-out split (do not reuse training rows)"
+  num_examples: 200   # notebook used last 500 rows; we recommend a separate held-out set
+  random_seed: 42
+
+  # Prompt construction (identical for all checkpoints)
+  prompt_format: "instruction"   # "instruction" or "base"
+  schema_representation: "schema_string"
+
+  # Decoding settings (identical for all checkpoints)
+  generation:
+    max_new_tokens: 60
+    temperature: 0.7
+    top_k: 50
+    top_p: null
+    beam_size: 4
+    eos_token_id: 50256
+    do_sample: true
+
+  # SQL normalization
+  normalization:
+    lowercase: false            # do NOT lowercase — changes string values/identifiers
+    collapse_whitespace: true
+    strip_semicolon: true
+    remove_eos_token: true
+
+  # Execution safeguards
+  execution:
+    read_only: true
+    timeout_seconds: 10
+    max_rows: 1000
+    block_destructive: true
+    db_backend: "sqlite"
+
+  # Metrics to report
+  metrics:
+    - exact_match
+    - execution_accuracy
+    - invalid_sql_rate
+    - empty_output_rate
+    - truncated_output_rate
+    - bleu
+    - perplexity
+    - avg_latency_ms
+    - p95_latency_ms
+    - tokens_per_second
+    - peak_memory_mb
+
+  hardware:
+    device: "cpu"
+    batch_size: 1

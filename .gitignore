@@ -1,0 +1,68 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Python
+.env
+.venv
+env/
+venv/
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# Jupyter notebooks execution artifacts
+.ipynb_checkpoints/
+*.ipynb
+
+# Model weights (large — kept out of git; released via Hugging Face Hub)
+*.pt
+*.bin
+*.pth
+*.safetensors
+
+# Tokenizer / dataset assets (large)
+*.json
+*.jsonl
+*.csv
+*.db
+*.sqlite
+*.sqlite3
+
+# Local caches
+.cache/
+.hf/
+__hf_cache__/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary
+tmp/
+temp/
+scratch/
+
+# Secrets (never commit)
+*.key
+*.pem
+secret*
+credentials*
+
+# Large model artifacts — released via Hugging Face Hub, not git
+SQL_GPT_Models/
+*.zip

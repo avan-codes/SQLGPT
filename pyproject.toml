@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqlgpt"
+version = "0.1.0"
+description = "Custom autoregressive GPT for natural-language-to-SQL generation (SQLGPT)."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Pranjal Saini", email = "pranjalsaini05858@gmail.com" }]
+license = { text = "Proprietary — verify dataset/model licenses before release" }
+keywords = ["text-to-sql", "gpt", "pytorch", "llm", "wikisql"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: Other/Proprietary License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+dependencies = [
+    "torch>=2.0.0",
+    "tiktoken>=0.5.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+]
+eval = [
+    "datasets>=2.14.0",
+    "nltk>=3.8",
+    "sacrebleu>=2.0",
+    "sqlparse>=0.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sqlgpt*"]
+
+[tool.black]
+line-length = 100
+target-version = ['py39']
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "S"]
