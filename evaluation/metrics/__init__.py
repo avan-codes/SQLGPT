@@ -1,4 +1,4 @@
-"""SQLGPT evaluation metrics."""
+                                
 
 from __future__ import annotations
 
@@ -16,17 +16,17 @@ def normalize_sql(
     collapse_whitespace: bool = True,
     strip_semicolon: bool = True,
 ) -> str:
-    """Normalize a predicted SQL string for comparison.
-
-    Semantics-preserving transformations only:
-      - strip trailing/leading whitespace
-      - collapse internal whitespace (optional)
-      - strip a single trailing semicolon (optional)
-      - optional lowercasing (NOT recommended — changes string values/identifiers)
-
-    String literals and identifiers are deliberately NOT altered unless
-    `lowercase=True` is explicitly requested.
-    """
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+       
     s = sql.strip()
     if collapse_whitespace:
         s = re.sub(r"\s+", " ", s)
@@ -42,8 +42,8 @@ def exact_match(
     references: List[str],
     normalize: bool = True,
 ) -> float:
-    """Exact Match Accuracy: fraction of predictions equal to references
-    after optional normalization."""
+\
+                                    
     if not predictions:
         return 0.0
     matches = 0
@@ -67,7 +67,7 @@ def truncated_output_rate(
     max_new_tokens: Optional[int] = None,
     eos_token: str = "<|endoftext|>",
 ) -> float:
-    """Fraction of outputs that end without an EOS token (possibly truncated)."""
+                                                                                 
     if not predictions:
         return 0.0
     truncated = 0
@@ -81,7 +81,7 @@ def truncated_output_rate(
 
 
 def invalid_sql_rate(predictions: List[str]) -> float:
-    """Fraction of outputs that do not begin with a SQL keyword."""
+                                                                   
     if not predictions:
         return 0.0
     sql_starts = ("SELECT", "WITH", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP")
@@ -94,19 +94,19 @@ def invalid_sql_rate(predictions: List[str]) -> float:
 
 
 def perplexity_from_loss(loss: float) -> float:
-    """Perplexity from cross-entropy loss, capped to avoid overflow."""
+                                                                       
     return math.exp(min(loss, 20.0))
 
 
 def bleu_score(predictions: List[str], references: List[str]) -> float:
-    """Corpus-level BLEU using sacrebleu if available, else a simple fallback."""
+                                                                                 
     try:
-        import sacrebleu  # type: ignore
+        import sacrebleu                
 
         return sacrebleu.corpus_bleu(predictions, [references]).score / 100.0
     except Exception:
         pass
-    # Fallback: character-overlap similarity (not true BLEU).
+                                                             
     if not predictions:
         return 0.0
     total = 0.0

@@ -1,9 +1,9 @@
-"""SQL execution safeguards for evaluating generated SQL.
-
-Runs generated queries only against isolated, read-only SQLite databases.
-Destructive statements are blocked. No network, no filesystem access, no
-production database connections.
-"""
+\
+\
+\
+\
+\
+   
 
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ import sqlite3
 from dataclasses import dataclass
 from typing import Any, List, Optional
 
-# Destructive / dangerous SQL keywords that must never be executed.
+                                                                   
 BLOCKED_KEYWORDS = [
     "DROP", "DELETE", "UPDATE", "INSERT", "ALTER", "CREATE", "TRUNCATE",
     "REPLACE", "ATTACH", "DETACH", "VACUUM", "PRAGMA", "GRANT", "REVOKE",
     "EXEC", "EXECUTE", "LOAD", "INTO OUTFILE", "INTO DUMPFILE",
 ]
 
-# Read-only statement starters that are permitted.
+                                                  
 ALLOWED_STARTS = ("SELECT", "WITH", "EXPLAIN")
 
 
@@ -55,17 +55,17 @@ def is_read_only(sql: str) -> bool:
 
 
 class SQLExecutor:
-    """Executes SQL against an isolated read-only SQLite database.
-
-    Safeguards:
-      - Read-only URI mode (`mode=ro`).
-      - Only SELECT / WITH / EXPLAIN permitted.
-      - Destructive keywords blocked.
-      - Query timeout (best-effort in SQLite).
-      - Row limit to prevent runaway result sets.
-      - No filesystem or network access (URI disallows it).
-      - Fresh connection per query; database not modified.
-    """
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+       
 
     def __init__(self, db_path: str, timeout_seconds: int = 10, max_rows: int = 1000):
         if not os.path.exists(db_path):
@@ -88,7 +88,7 @@ class SQLExecutor:
                 blocked=is_blocked(sql),
             )
 
-        # Open read-only. URI mode=ro prevents any writes; ?mode=ro.
+                                                                    
         uri = f"file:{self.db_path}?mode=ro"
         try:
             conn = sqlite3.connect(uri, uri=True, timeout=self.timeout_seconds)

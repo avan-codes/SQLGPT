@@ -1,18 +1,18 @@
-"""Checkpoint loading for SQLGPT.
-
-Supports both checkpoint schemas found in the wild:
-
-* **Final-checkpoint schema** (keys ``m``, ``c``, ``r``):
-    ``m`` = model state_dict, ``c`` = config dict, ``r`` = results metadata.
-* **Epoch-checkpoint schema** (keys ``m``, ``o``, ``sc``, ``e``, ``tr``, ``val``):
-    ``m`` = model state_dict, ``o`` = optimizer state, ``sc`` = scheduler state,
-    ``e`` = epoch, ``tr`` = train loss, ``val`` = validation loss.
-
-Only trusted local files should be loaded. We use ``torch.load`` with
-``weights_only=False`` because the original checkpoints pickle arbitrary Python
-objects (config dicts, optimizer/scheduler state). The caller is responsible for
-only loading files they trust.
-"""
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+   
 
 from __future__ import annotations
 
@@ -30,10 +30,10 @@ from .utils import get_device
 
 @dataclass
 class CheckpointInfo:
-    """Descriptive information recovered from a checkpoint file."""
+                                                                   
 
     path: str
-    schema: str  # "final" or "epoch"
+    schema: str                      
     has_config: bool
     config: Optional[GPTConfig]
     has_metadata: bool
@@ -64,12 +64,12 @@ def _config_from_dict(c: Dict[str, Any]) -> GPTConfig:
 
 
 def inspect_checkpoint(path: str) -> CheckpointInfo:
-    """Inspect a checkpoint file without building a model.
-
-    Returns a :class:`CheckpointInfo` describing the schema, config (if any),
-    metadata (if any), and state_dict shape. Safe to call on large files — it
-    only loads the pickle metadata, not the model onto GPU.
-    """
+\
+\
+\
+\
+\
+       
     if not os.path.isfile(path):
         raise FileNotFoundError(f"Checkpoint not found: {path}")
 
@@ -127,31 +127,31 @@ def load_checkpoint(
     config: Optional[GPTConfig] = None,
     strict: bool = True,
 ) -> Tuple[GPT, CheckpointInfo]:
-    """Load a SQLGPT model from a checkpoint file.
-
-    Args:
-        path: Path to the ``.pt`` checkpoint.
-        device: ``"cpu"`` or ``"cuda"``.
-        config: Optional model config. If not provided and the checkpoint
-            carries a ``c`` key, it is recovered from the checkpoint. Required
-            for epoch-schema checkpoints that lack ``c``.
-        strict: Whether to strictly enforce state_dict key matching.
-
-    Returns:
-        ``(model, info)`` where ``model`` is an instantiated :class:`GPT` with
-        weights loaded, and ``info`` is a :class:`CheckpointInfo`.
-
-    Raises:
-        FileNotFoundError: if the checkpoint does not exist.
-        ValueError: if config cannot be determined or is incompatible.
-        RuntimeError: if state_dict loading fails.
-    """
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+       
     if not os.path.isfile(path):
         raise FileNotFoundError(f"Checkpoint not found: {path}")
 
     info = inspect_checkpoint(path)
 
-    # Resolve configuration.
+                            
     if config is None:
         if info.config is not None:
             config = info.config
@@ -162,11 +162,11 @@ def load_checkpoint(
                 "GPTConfig matching the checkpoint architecture."
             )
 
-    # Build model on CPU first, then move.
+                                          
     model = GPT(config)
     state_dict = torch.load(path, map_location="cpu", weights_only=False).get("m", {})
 
-    # Validate compatibility before loading.
+                                            
     model_keys = set(model.state_dict().keys())
     ckpt_keys = set(state_dict.keys())
     missing = model_keys - ckpt_keys
@@ -190,12 +190,12 @@ def load_checkpoint(
 def load_tokenizer_for_checkpoint(
     tokenizer_assets_dir: Optional[str] = None,
 ) -> SQLTokenizer:
-    """Load the tokenizer matching the released SQLGPT checkpoints.
-
-    The checkpoints were trained with tiktoken's GPT-2 encoding. If a local
-    tokenizer assets directory is provided (from :meth:`SQLTokenizer.save_pretrained`),
-    load from it; otherwise fall back to ``tiktoken.get_encoding("gpt2")``.
-    """
+\
+\
+\
+\
+\
+       
     if tokenizer_assets_dir and os.path.isdir(tokenizer_assets_dir):
         return SQLTokenizer.load_pretrained(tokenizer_assets_dir)
     return SQLTokenizer.from_tiktoken()

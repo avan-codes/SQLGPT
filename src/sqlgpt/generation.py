@@ -1,9 +1,9 @@
-"""Text generation for SQLGPT.
-
-Implements the decoding methods used in the original notebook:
-greedy sampling, temperature scaling, top-k filtering, and optional beam search.
-Generation behavior is kept consistent with the original model.
-"""
+\
+\
+\
+\
+\
+   
 
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ class GenerationConfig:
 
 @dataclass
 class GenerationOutput:
-    sequence: torch.Tensor  # [1, seq_len] including input
+    sequence: torch.Tensor                                
     text: str
     num_new_tokens: int
 
@@ -42,7 +42,7 @@ def _top_k_top_p_filter(
     top_k: int = 0,
     top_p: Optional[float] = None,
 ) -> torch.Tensor:
-    """Filter a logits vector with top-k and/or nucleus (top-p) sampling."""
+                                                                            
     if top_k > 0:
         top_k = min(top_k, logits.size(-1))
         top_values, _ = torch.topk(logits, top_k, dim=-1)
@@ -54,9 +54,9 @@ def _top_k_top_p_filter(
         cumulative_probs = torch.cumsum(
             F.softmax(sorted_logits, dim=-1), dim=-1
         )
-        # Remove tokens with cumulative probability above top_p.
+                                                                
         sorted_indices_to_remove = cumulative_probs > top_p
-        # Keep the first token above the threshold.
+                                                   
         sorted_indices_to_remove[..., 1:] = sorted_indices_to_remove[..., :-1].clone()
         sorted_indices_to_remove[..., 0] = False
         indices_to_remove = sorted_indices_to_remove.scatter(
@@ -73,24 +73,24 @@ def generate(
     config: Optional[GenerationConfig] = None,
     device: str = "cpu",
 ) -> GenerationOutput:
-    """Generate text autoregressively from a prompt.
-
-    This mirrors ``generate_sql_response`` from the original notebook but with
-    cleaner parameter handling and explicit config. Supports greedy/sampling
-    (beam_size == 1) and beam search (beam_size > 1).
-
-    Args:
-        model: Trained :class:`GPT` in eval mode.
-        tokenizer: :class:`SQLTokenizer` used to encode/decode.
-        prompt: Input text (e.g. ``"Question: ...\nSQL:"`` or the
-            ``"### Instruction:"`` / ``"### SQL:"`` format).
-        config: Generation settings. Defaults to the notebook values.
-        device: ``"cpu"`` or ``"cuda"``.
-
-    Returns:
-        A :class:`GenerationOutput` with the full token sequence and decoded
-        text (prompt + generated continuation).
-    """
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+       
     if config is None:
         config = GenerationConfig()
     model.eval()
@@ -99,7 +99,7 @@ def generate(
     input_ids = tokenizer.encode(prompt)
     if len(input_ids) == 0:
         input_ids = [tokenizer.eos]
-    sequence = torch.tensor([input_ids], device=dev)  # [1, seq]
+    sequence = torch.tensor([input_ids], device=dev)            
 
     max_context = model.config.context_length
 
@@ -108,10 +108,10 @@ def generate(
         for _ in range(config.max_new_tokens):
             context = generated[:, -max_context:]
             with torch.no_grad():
-                logits = model(context)  # [1, t, vocab]
+                logits = model(context)                 
             next_token_logits = logits[:, -1, :] / config.temperature
 
-            # Repetition penalty: discourage re-generating tokens already present.
+                                                                                  
             if config.repetition_penalty != 1.0:
                 for token_id in set(generated[0].tolist()):
                     next_token_logits[:, token_id] /= config.repetition_penalty
@@ -137,7 +137,7 @@ def generate(
             num_new_tokens=int(generated.size(1) - sequence.size(1)),
         )
 
-    # ---- Beam search ----
+                           
     beams: List[Tuple[torch.Tensor, float]] = [(sequence, 0.0)]
     for _ in range(config.max_new_tokens):
         candidates: List[Tuple[torch.Tensor, float]] = []
@@ -175,5 +175,5 @@ def generate(
     )
 
 
-# Backwards-compatible alias matching the notebook function name.
+                                                                 
 generate_sql_response = generate

@@ -1,4 +1,4 @@
-"""Execution Accuracy metric using the sandboxed SQL executor."""
+                                                                 
 
 from __future__ import annotations
 
@@ -12,12 +12,12 @@ def execution_accuracy(
     references: List[str],
     executor: SQLExecutor,
 ) -> float:
-    """Fraction of predicted SQL that executes successfully against the test DB.
-
-    Does NOT compare results to reference SQL — only checks executability.
-    For test-suite execution accuracy (compare result sets), use
-    `execution_accuracy_with_reference`.
-    """
+\
+\
+\
+\
+\
+       
     if not predictions:
         return 0.0
     ok = 0
@@ -33,8 +33,8 @@ def execution_accuracy_with_reference(
     references: List[str],
     executor: SQLExecutor,
 ) -> float:
-    """Test-suite execution accuracy: predicted SQL executes AND returns the
-    same row set as the reference SQL."""
+\
+                                         
     if not predictions:
         return 0.0
     ok = 0

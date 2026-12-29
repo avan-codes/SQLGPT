@@ -1,4 +1,4 @@
-"""Perplexity and language-model metrics."""
+                                            
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import torch.nn.functional as F
 
 
 def perplexity_from_loss(loss: float) -> float:
-    """Perplexity from cross-entropy loss, capped to avoid overflow."""
+                                                                       
     return math.exp(min(float(loss), 20.0))
 
 
@@ -20,7 +20,7 @@ def validation_perplexity(
     device,
     ignore_index: int = -100,
 ) -> float:
-    """Compute average validation perplexity over a dataloader."""
+                                                                  
     model.eval()
     total_loss = 0.0
     total_tokens = 0

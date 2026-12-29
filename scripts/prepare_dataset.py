@@ -1,23 +1,23 @@
-"""SQLGPT dataset preparation pipeline.
-
-Prepares training / validation / test splits for SQLGPT from source datasets
-(WikiSQL, optionally Spider) into a standardized JSONL schema.
-
-IMPORTANT: This script only *prepares* data locally. It does NOT redistribute
-any dataset records. Before publishing, verify the redistribution rights of
-WikiSQL (`shahrukhkhan/wikisql`) and Spider (`yuhaitw/spider`) on Kaggle.
-
-Output schema (per record):
-{
-  "id": "example_001",
-  "question": "Find customers from India",
-  "schema": "customers(id, name, country)",
-  "reference_sql": "SELECT name FROM customers WHERE country = 'India'",
-  "db_id": "wikisql",
-  "difficulty": "easy",
-  "source": "shahrukhkhan/wikisql"
-}
-"""
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+   
 
 from __future__ import annotations
 
@@ -30,8 +30,8 @@ import sys
 from typing import Dict, List, Optional
 
 try:
-    import yaml  # type: ignore
-except Exception:  # pragma: no cover
+    import yaml                
+except Exception:                    
     yaml = None
 
 
@@ -50,7 +50,7 @@ def stable_id(prefix: str, question: str, sql: str, idx: int) -> str:
 
 
 def estimate_difficulty(sql: str) -> str:
-    """Rough difficulty heuristic based on SQL operator count."""
+                                                                 
     upper = sql.upper()
     ops = ["SELECT", "WHERE", "JOIN", "GROUP BY", "ORDER BY", "HAVING", "UNION"]
     count = sum(upper.count(kw) for kw in ops)
@@ -91,14 +91,14 @@ def write_jsonl(records: List[Dict], path: str) -> None:
 
 
 def load_wikisql() -> List[Dict]:
-    """Load WikiSQL via kagglehub if available; otherwise return empty list.
-
-    Returns records in the standard schema with source attribution.
-    """
+\
+\
+\
+       
     records: List[Dict] = []
     try:
-        import kagglehub  # type: ignore
-        from kagglehub import KaggleDatasetAdapter  # type: ignore
+        import kagglehub                
+        from kagglehub import KaggleDatasetAdapter                
         import pandas as pd
 
         df = kagglehub.load_dataset(
@@ -118,11 +118,11 @@ def load_wikisql() -> List[Dict]:
 
 
 def load_spider() -> List[Dict]:
-    """Load Spider via kagglehub if available; otherwise return empty list."""
+                                                                              
     records: List[Dict] = []
     try:
-        import kagglehub  # type: ignore
-        from kagglehub import KaggleDatasetAdapter  # type: ignore
+        import kagglehub                
+        from kagglehub import KaggleDatasetAdapter                
         import pandas as pd
 
         df = kagglehub.load_dataset(
@@ -161,7 +161,7 @@ def split_records(records: List[Dict], train_frac: float = 0.9, seed: int = 42):
     train_n = int(train_frac * n)
     train = shuffled[:train_n]
     val = shuffled[train_n:]
-    # Test split: hold out a separate slice from validation to avoid leakage.
+                                                                             
     test_n = max(1, int(0.1 * len(val)))
     test = val[:test_n]
     val = val[test_n:]
@@ -192,12 +192,12 @@ def main():
         print(f"  Spider records: {len(spider_records)}")
         records.extend(spider_records)
 
-    # Apply subset limit if configured (matches notebook intent).
+                                                                 
     if subset_limit and len(records) > subset_limit:
         records = records[:subset_limit]
         print(f"  Trimmed to subset limit: {subset_limit}")
 
-    # Deduplicate exact (question, sql) pairs.
+                                              
     before = len(records)
     records = deduplicate(records)
     print(f"  After dedup: {len(records)} (removed {before - len(records)})")
@@ -210,7 +210,7 @@ def main():
     write_jsonl(val, os.path.join(args.output_dir, "validation.jsonl"))
     write_jsonl(test, os.path.join(args.output_dir, "test.jsonl"))
 
-    # Write a small manifest for provenance.
+                                            
     manifest = {
         "source_wikisql": "shahrukhkhan/wikisql (train.csv)",
         "source_spider": "yuhaitw/spider (train.csv)" if use_spider else None,

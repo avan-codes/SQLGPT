@@ -1,12 +1,12 @@
-"""Release preparation script.
-
-Copies verified artifacts into the Hugging Face model repository directories and
-records SHA-256 checksums. Does NOT publish anything — that requires explicit
-approval.
-
-Usage:
-    python scripts/prepare_release.py
-"""
+\
+\
+\
+\
+\
+\
+\
+\
+   
 
 from __future__ import annotations
 
@@ -19,11 +19,11 @@ import sys
 sys.path.insert(0, os.path.abspath("src"))
 sys.path.insert(0, os.path.abspath("."))
 
-from sqlgpt.checkpoint import inspect_checkpoint  # noqa: E402
+from sqlgpt.checkpoint import inspect_checkpoint              
 
 CHECKPOINT_DIR = "/home/pranjal/.hermes/cache/scratch/sqlgpt_models/SQL_GPT_Models"
 
-# Which final checkpoint to release per variant.
+                                                
 RELEASE_CKPTS = {
     "sqlgpt-10m": "10M_inst.pt",
     "sqlgpt-15m": "15M_inst.pt",

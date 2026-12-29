@@ -1,8 +1,8 @@
-"""SQLGPT Gradio demo for Hugging Face Spaces.
-
-CPU-only, loads a single checkpoint at startup. Does NOT accept user database
-credentials and does NOT connect to arbitrary external databases.
-"""
+\
+\
+\
+\
+   
 
 import os
 import sys
@@ -10,16 +10,16 @@ import time
 
 import gradio as gr
 
-# Make the local sqlgpt package importable.
+                                           
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
-from sqlgpt import SQLGPT  # noqa: E402
-from sqlgpt.inference import extract_sql  # noqa: E402
+from sqlgpt import SQLGPT              
+from sqlgpt.inference import extract_sql              
 
 
-# --------------------------------------------------------------------------- #
-# Configuration
-# --------------------------------------------------------------------------- #
+                                                                               
+               
+                                                                               
 DEFAULT_CKPT = os.environ.get(
     "SQLGPT_CKPT",
     os.path.join("..", "..", "10M_inst.pt"),
@@ -30,13 +30,13 @@ AVAILABLE_CKPTS = [
     ("SQLGPT-15M (instruction-tuned)", os.path.join("..", "..", "15M_inst.pt")),
     ("SQLGPT-30M (instruction-tuned)", os.path.join("..", "..", "30M_inst.pt")),
 ]
-# Keep only checkpoints that actually exist.
+                                            
 AVAILABLE_CKPTS = [(name, p) for name, p in AVAILABLE_CKPTS if os.path.exists(p)]
 
 
-# --------------------------------------------------------------------------- #
-# Model loading (once at startup)
-# --------------------------------------------------------------------------- #
+                                                                               
+                                 
+                                                                               
 class ModelStore:
     def __init__(self):
         self.model = None
@@ -67,7 +67,7 @@ def generate_sql(question: str, schema: str, model_label: str):
     if not question or not question.strip():
         return "", "Please enter a question.", "", 0.0, ""
 
-    # Resolve checkpoint path from label.
+                                         
     ckpt_path = None
     for label, path in AVAILABLE_CKPTS:
         if label == model_label:
@@ -103,9 +103,9 @@ def copy_to_clipboard(sql: str):
     return sql
 
 
-# --------------------------------------------------------------------------- #
-# Gradio UI
-# --------------------------------------------------------------------------- #
+                                                                               
+           
+                                                                               
 with gr.Blocks(title="SQLGPT Playground") as demo:
     gr.Markdown("# SQLGPT Playground")
     gr.Markdown(

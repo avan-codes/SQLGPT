@@ -1,10 +1,10 @@
-"""SQLGPT — custom autoregressive GPT for natural-language-to-SQL generation.
-
-Public API:
-    from sqlgpt import SQLGPT
-    model = SQLGPT.from_pretrained(checkpoint_path="SQLGPT_10M.pt", device="cpu")
-    sql = model.generate(question="...", schema="...")
-"""
+\
+\
+\
+\
+\
+\
+   
 
 from .modeling_sqlgpt import GPT, GPTConfig, Block, Attn, FF, LN, GELU
 from .tokenizer import SQLTokenizer

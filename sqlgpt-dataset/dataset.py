@@ -1,16 +1,16 @@
-"""SQLGPT dataset loading script for Hugging Face Hub.
-
-Loads the prepared SQLGPT dataset from a local directory or the Hub.
-
-Usage:
-    from dataset import SQLGPTDataset
-    ds = SQLGPTDataset("sqlgpt-dataset/data")
-    train = ds.load_split("train")
-
-Or via Hugging Face datasets (once published):
-    from datasets import load_dataset
-    dataset = load_dataset("YOUR_USERNAME/sqlgpt-dataset")
-"""
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+   
 
 from __future__ import annotations
 
@@ -20,21 +20,21 @@ from typing import Dict, List, Optional
 
 
 class SQLGPTDataset:
-    """SQLGPT train/validation/test dataset loader.
-
-    Reads JSONL files produced by scripts/prepare_dataset.py.
-    Each record follows the standardized schema:
-
-        {
-          "id": str,
-          "question": str,
-          "schema": str,
-          "reference_sql": str,
-          "db_id": str,
-          "difficulty": str,   # easy / medium / hard
-          "source": str        # original dataset source
-        }
-    """
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+       
 
     def __init__(self, data_dir: str):
         if not os.path.isdir(data_dir):
@@ -82,5 +82,5 @@ class SQLGPTDataset:
 
 
 def load_dataset_local(data_dir: str = "sqlgpt-dataset/data") -> SQLGPTDataset:
-    """Convenience constructor."""
+                                  
     return SQLGPTDataset(data_dir)

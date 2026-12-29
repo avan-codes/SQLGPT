@@ -1,4 +1,4 @@
-"""Invalid SQL rate metric."""
+                              
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from typing import List
 
 
 def invalid_sql_rate(predictions: List[str]) -> float:
-    """Fraction of outputs that do not begin with a SQL keyword."""
+                                                                   
     if not predictions:
         return 0.0
     sql_starts = ("SELECT", "WITH", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP")

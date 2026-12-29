@@ -1,4 +1,4 @@
-"""Unit tests for SQLGPT model architecture and utilities."""
+                                                             
 
 import pytest
 import torch
@@ -84,7 +84,7 @@ def test_param_count(tiny_config):
 
 def test_config_validation():
     with pytest.raises(ValueError):
-        GPTConfig(emb_dim=10, n_heads=3)  # 10 % 3 != 0
+        GPTConfig(emb_dim=10, n_heads=3)               
 
 
 def test_tokenizer_encode_decode():
@@ -100,7 +100,7 @@ def test_tokenizer_encode_decode():
 def test_tokenizer_validate_against_config():
     tok = SQLTokenizer.from_tiktoken()
     cfg = GPTConfig(vocab_size=50257)
-    tok.validate_against_config(cfg.vocab_size)  # should not raise
+    tok.validate_against_config(cfg.vocab_size)                    
     with pytest.raises(ValueError):
         tok.validate_against_config(99999)
 

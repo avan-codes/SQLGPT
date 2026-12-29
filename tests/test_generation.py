@@ -1,4 +1,4 @@
-"""Unit tests for generation."""
+                                
 
 import pytest
 import torch
@@ -58,13 +58,13 @@ def test_generate_eos_stops(tiny_model_and_tok):
     model, tok = tiny_model_and_tok
     cfg = GenerationConfig(max_new_tokens=50, temperature=0.7, top_k=50, eos_token_id=tok.eos, beam_size=1)
     out = generate(model, tok, "Question: hi\nSQL:", config=cfg, device="cpu")
-    # Should not exceed max_new_tokens.
+                                       
     assert out.num_new_tokens <= 50
 
 
 def test_generate_context_truncation(tiny_model_and_tok):
     model, tok = tiny_model_and_tok
-    # Prompt longer than context_length — generation truncates to last context_length tokens.
+                                                                                             
     long_prompt = "Question: " + " ".join(["word"] * 100) + "\nSQL:"
     cfg = GenerationConfig(max_new_tokens=3, top_k=10, beam_size=1)
     out = generate(model, tok, long_prompt, config=cfg, device="cpu")

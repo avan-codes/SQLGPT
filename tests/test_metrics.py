@@ -1,4 +1,4 @@
-"""Unit tests for SQL normalization and metrics placeholders."""
+                                                                
 
 import pytest
 

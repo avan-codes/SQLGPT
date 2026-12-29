@@ -1,12 +1,12 @@
-"""SQLGPT tokenizer wrapper.
-
-Preserves the original tokenization behavior from the training notebook:
-a tiktoken GPT-2 byte-pair encoding with ``<|endoftext|>`` (id 50256) used as
-both EOS and PAD. No substitution with a different tokenizer is made.
-
-The tokenizer can load tiktoken by name or from a local encoder directory
-containing ``encoder.json`` and ``vocab.bpe`` (GPT-2 format).
-"""
+\
+\
+\
+\
+\
+\
+\
+\
+   
 
 from __future__ import annotations
 
@@ -17,15 +17,15 @@ import tiktoken
 
 
 class SQLTokenizer:
-    """Wrapper around tiktoken's GPT-2 BPE encoder.
-
-    Attributes:
-        tokenizer: Underlying ``tiktoken.Encoding``.
-        is_bpe: Whether a custom BPE tokenizer is in use (kept for parity with
-            the original notebook; always False for the released checkpoints).
-        eos: End-of-sequence / padding token id (50256).
-        pad: Padding token id (50256).
-    """
+\
+\
+\
+\
+\
+\
+\
+\
+       
 
     def __init__(
         self,
@@ -45,9 +45,9 @@ class SQLTokenizer:
         self.eos = eos_id
         self.pad = pad_id
 
-    # ------------------------------------------------------------------ #
-    # Construction
-    # ------------------------------------------------------------------ #
+                                                                          
+                  
+                                                                          
     @classmethod
     def from_tiktoken(
         cls,
@@ -55,7 +55,7 @@ class SQLTokenizer:
         eos_id: int = 50256,
         pad_id: int = 50256,
     ) -> "SQLTokenizer":
-        """Build a tokenizer from a tiktoken encoding by name."""
+                                                                 
         enc = tiktoken.get_encoding(name)
         return cls(tokenizer=enc, is_bpe=False, eos_id=eos_id, pad_id=pad_id)
 
@@ -66,10 +66,10 @@ class SQLTokenizer:
         eos_id: int = 50256,
         pad_id: int = 50256,
     ) -> "SQLTokenizer":
-        """Build a tokenizer from a local GPT-2 encoder directory.
-
-        The directory must contain ``encoder.json`` and ``vocab.bpe``.
-        """
+\
+\
+\
+           
         return cls(encoder_dir=encoder_dir, eos_id=eos_id, pad_id=pad_id)
 
     @staticmethod
@@ -82,17 +82,17 @@ class SQLTokenizer:
             raise FileNotFoundError(f"vocab.bpe not found in {encoder_dir}")
         return tiktoken.get_encoding(
             "gpt2"
-        )  # tiktoken does not expose a raw load-from-files API; fall back to gpt2
+        )                                                                         
 
-    # ------------------------------------------------------------------ #
-    # Encode / decode
-    # ------------------------------------------------------------------ #
+                                                                          
+                     
+                                                                          
     def encode(self, text: str, allowed_special: Optional[Union[set, str]] = None) -> List[int]:
-        """Encode a string into a list of token ids.
-
-        By default ``<|endoftext|>`` is treated as an allowed special token so
-        it can appear in instruction-tuning prompts without raising.
-        """
+\
+\
+\
+\
+           
         if allowed_special is None:
             allowed_special = {"<|endoftext|>"}
         if self.is_bpe:
@@ -100,18 +100,18 @@ class SQLTokenizer:
         return self.tokenizer.encode(text, allowed_special=allowed_special)
 
     def decode(self, token_ids: List[int]) -> str:
-        """Decode a list of token ids into a string."""
+                                                       
         return self.tokenizer.decode(token_ids)
 
-    # ------------------------------------------------------------------ #
-    # Properties
-    # ------------------------------------------------------------------ #
+                                                                          
+                
+                                                                          
     @property
     def vocab_size(self) -> int:
         return self.tokenizer.n_vocab
 
     def validate_against_config(self, config_vocab_size: int) -> None:
-        """Raise if the tokenizer vocabulary size disagrees with model config."""
+                                                                                 
         if self.vocab_size != config_vocab_size:
             raise ValueError(
                 f"Tokenizer vocab size ({self.vocab_size}) does not match "
@@ -119,13 +119,13 @@ class SQLTokenizer:
             )
 
     def save_pretrained(self, save_dir: str) -> Dict[str, str]:
-        """Persist tokenizer assets for Hugging Face Hub compatibility.
-
-        tiktoken does not provide a direct ``save_pretrained``, so we record
-        the encoding name and special-token ids in a JSON config. The actual
-        GPT-2 merge/encoder files are expected to be available via tiktoken at
-        load time.
-        """
+\
+\
+\
+\
+\
+\
+           
         os.makedirs(save_dir, exist_ok=True)
         config = {
             "tokenizer_class": "SQLTokenizer",
@@ -144,7 +144,7 @@ class SQLTokenizer:
 
     @classmethod
     def load_pretrained(cls, save_dir: str) -> "SQLTokenizer":
-        """Load tokenizer assets previously saved with :meth:`save_pretrained`."""
+                                                                                  
         import json
 
         config_path = os.path.join(save_dir, "tokenizer_config.json")
