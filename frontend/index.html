@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQLGPT — Natural Language to SQL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="shell">
+  <header class="shell__header">
+    <div class="brand">
+      <div class="brand__mark">SQLGPT</div>
+      <div class="brand__label">Natural Language &rarr; SQL</div>
+    </div>
+    <div class="status" id="status">
+      <span class="status__dot"></span>
+      <span class="status__text" id="statusText">Starting backend&hellip;</span>
+    </div>
+  </header>
+
+  <main class="shell__main">
+    <div class="panel panel--input">
+      <h2 class="panel__title">Ask a question</h2>
+      <label class="field__label">Natural-language question</label>
+      <textarea class="field__textarea" id="question" placeholder="e.g. Find all customers from australia"></textarea>
+
+      <label class="field__label">Database schema (optional)</label>
+      <textarea class="field__textarea" id="schema" placeholder="e.g. customers(id, name, country)"></textarea>
+
+      <div class="row row--controls">
+        <div class="field field--select">
+          <label class="field__label">Model</label>
+          <select class="field__select" id="model">
+            <option value="SQLGPT-10M">SQLGPT-10M (instruction-tuned)</option>
+          </select>
+        </div>
+        <button class="btn btn--primary" id="generate">Generate SQL</button>
+      </div>
+
+      <div class="examples" id="examples">
+        <span class="examples__label">Try an example:</span>
+      </div>
+    </div>
+
+    <div class="panel panel--output">
+      <h2 class="panel__title">Generated SQL</h2>
+      <div class="code-wrap">
+        <pre class="code" id="sqlOut"><code>-- SQL appears here</code></pre>
+        <div class="code__actions">
+          <button class="btn btn--icon" id="copySql" title="Copy SQL">Copy</button>
+        </div>
+      </div>
+      <div class="meta" id="meta" style="display:none;">
+        <span class="meta__item"><b>Model:</b> <span id="metaModel"></span></span>
+        <span class="meta__item"><b>Latency:</b> <span id="metaLatency"></span> ms</span>
+        <span class="meta__item"><b>Status:</b> <span id="metaStatus"></span></span>
+      </div>
+      <div class="raw-wrap">
+        <label class="field__label">Raw model output</label>
+        <pre class="code code--raw" id="rawOut"><code>-- raw output appears here</code></pre>
+      </div>
+    </div>
+  </main>
+
+  <footer class="shell__footer">
+    <p>SQLGPT &middot; small autoregressive GPT text-to-SQL models &middot; CPU-only &middot; syntax is not guaranteed correct</p>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
