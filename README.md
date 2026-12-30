@@ -9,6 +9,20 @@ Natural-language-to-SQL generation with small, custom autoregressive GPT models
 
 ---
 
+## Project structure
+
+- `backend/` — FastAPI/Gradio backend serving SQL generation (`app.py`, `requirements.txt`)
+- `frontend/` — HTML/CSS/JS frontend (`index.html`, `style.css`, `app.js`)
+- `metrics/` — evaluation result CSVs and metric plots
+- `notebooks/` — training notebooks (e.g. `SQLGPT_from_scratch_Completed.ipynb`)
+- `evaluation/` — evaluation protocol, metrics, and error analysis
+- `scripts/` — dataset preparation
+- `sqlgpt-playground/` — Gradio demo app
+- `SQL_GPT_Models/` — model checkpoints (large, git-ignored, released via Hugging Face)
+- `trash/` — local scratch, never committed
+
+The older `docs/`, `backends/`, `sqlgpt-*/`, `src/sqlgpt/`, `tests/`, and `configs/` directories have been removed from this layout.
+
 ## Project overview
 
 SQLGPT converts natural-language questions into SQL queries. It was pretrained on

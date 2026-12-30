@@ -24,7 +24,6 @@ build/
 
 # Jupyter notebooks execution artifacts
 .ipynb_checkpoints/
-*.ipynb
 
 # Model weights (large — kept out of git; released via Hugging Face Hub)
 *.pt
@@ -66,3 +65,6 @@ credentials*
 # Large model artifacts — released via Hugging Face Hub, not git
 SQL_GPT_Models/
 *.zip
+
+# Local scratch / trash (never commit)
+trash/
