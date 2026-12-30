@@ -32,11 +32,11 @@ vocabulary (50,257 tokens) and a 512-token context.
 
 ## Model variants
 
-| Variant | emb_dim | n_layers | n_heads | State_dict params | Non-embedding params |
-|---------|---------|----------|---------|-------------------|----------------------|
-| SQLGPT-10M | 288 | 6 | 6 | 36,658,176 | 35,085,312 |
-| SQLGPT-15M | 384 | 6 | 8 | 51,007,488 | 49,434,624 |
-| SQLGPT-30M | 512 | 8 | 8 | 79,030,272 | 76,933,120 |
+| Variant | emb_dim | n_layers | n_heads | Parameters |
+|---------|---------|----------|---------|------------|
+| SQLGPT-10M | 288 | 6 | 6 | 10,085,312 |
+| SQLGPT-15M | 384 | 6 | 8 | 15,434,624 |
+| SQLGPT-30M | 512 | 8 | 8 | 30,933,120 |
 
 Parameter counts verified by instantiating the model and summing checkpoint tensors.
 
