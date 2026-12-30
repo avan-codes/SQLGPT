@@ -143,9 +143,6 @@ validation, data leakage in reported metrics, CPU-only, no held-out test set.
 No LICENSE selected. Model trained on WikiSQL/Spider via Kaggle — licenses must be
 verified before release.
 
-## Citation
-
-TBD.
 
 ## Contribution
 
