@@ -1,5 +1,3 @@
-                                            
-
 from __future__ import annotations
 
 import math
@@ -10,7 +8,7 @@ import torch.nn.functional as F
 
 
 def perplexity_from_loss(loss: float) -> float:
-                                                                       
+
     return math.exp(min(float(loss), 20.0))
 
 
@@ -20,7 +18,7 @@ def validation_perplexity(
     device,
     ignore_index: int = -100,
 ) -> float:
-                                                                  
+
     model.eval()
     total_loss = 0.0
     total_tokens = 0

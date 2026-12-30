@@ -1,12 +1,3 @@
-\
-\
-\
-\
-\
-\
-\
-   
-
 from __future__ import annotations
 
 import argparse
@@ -21,9 +12,9 @@ import yaml
 sys.path.insert(0, os.path.abspath("src"))
 sys.path.insert(0, os.path.abspath("evaluation"))
 
-from sqlgpt import SQLGPT              
-from sqlgpt.tokenizer import SQLTokenizer              
-from metrics import (              
+from sqlgpt import SQLGPT
+from sqlgpt.tokenizer import SQLTokenizer
+from metrics import (
     exact_match,
     invalid_sql_rate,
     empty_output_rate,
@@ -31,9 +22,9 @@ from metrics import (
     bleu_score,
     perplexity_from_loss,
 )
-from metrics.execution_accuracy import execution_accuracy              
-from sql_executor import SQLExecutor              
-from error_analysis import analyze_errors              
+from metrics.execution_accuracy import execution_accuracy
+from sql_executor import SQLExecutor
+from error_analysis import analyze_errors
 
 
 def load_config(path: str) -> dict:
@@ -48,7 +39,7 @@ def build_prompts(examples: List[dict], prompt_format: str = "instruction") -> L
         schema = ex.get("schema", "")
         if prompt_format == "instruction":
             if schema:
-                prompts.append(f"### Instruction:\n{q}\nSchema: {schema}\n### SQL:\n")
+                prompts.append(f"### Instruction:n{q}\nSchema: {schema}\n### SQL:\n")
             else:
                 prompts.append(f"### Instruction:\n{q}\n### SQL:\n")
         else:
@@ -64,14 +55,14 @@ def run_evaluation(config_path: str, checkpoint_path: str, device: str = "cpu"):
     eval_cfg = config.get("evaluation", {})
     gen_cfg = eval_cfg.get("generation", {})
 
-                 
+
     model = SQLGPT.from_pretrained(
         checkpoint_path=checkpoint_path,
         device=device,
     )
     tok = model.tokenizer
 
-                         
+
     test_path = os.path.join("sqlgpt-dataset", "data", "test.jsonl")
     examples = []
     if os.path.exists(test_path):
@@ -87,7 +78,7 @@ def run_evaluation(config_path: str, checkpoint_path: str, device: str = "cpu"):
     references = [ex.get("reference_sql", "") for ex in examples]
     schemas = [ex.get("schema", "") for ex in examples]
 
-                          
+
     predictions = []
     latencies = []
     from sqlgpt.generation import GenerationConfig, generate
@@ -107,8 +98,8 @@ def run_evaluation(config_path: str, checkpoint_path: str, device: str = "cpu"):
         out = generate(model.model, tok, prompt, config=gen_config, device=device)
         elapsed_ms = (time.perf_counter() - start) * 1000.0
         latencies.append(elapsed_ms)
-        extracted = model.__class__               
-                     
+        extracted = model.__class__
+
         text = out.text
         if "### SQL:" in text:
             sql = text.split("### SQL:")[-1]
@@ -119,14 +110,14 @@ def run_evaluation(config_path: str, checkpoint_path: str, device: str = "cpu"):
         sql = sql.replace("<|endoftext|>", "").strip()
         predictions.append(sql)
 
-              
+
     em = exact_match(predictions, references)
     inv = invalid_sql_rate(predictions)
     emp = empty_output_rate(predictions)
     trc = truncated_output_rate(predictions)
     bl = bleu_score(predictions, references)
 
-                                                     
+
     ea = None
     db_path = os.path.join("sqlgpt-dataset", "data", "test.db")
     if os.path.exists(db_path):
@@ -137,7 +128,7 @@ def run_evaluation(config_path: str, checkpoint_path: str, device: str = "cpu"):
         )
         ea = execution_accuracy(predictions, references, executor)
 
-                    
+
     latencies_sorted = sorted(latencies)
     n = len(latencies_sorted)
     avg_latency = sum(latencies_sorted) / n if n else 0.0
@@ -171,7 +162,7 @@ def run_evaluation(config_path: str, checkpoint_path: str, device: str = "cpu"):
         },
     }
 
-                    
+
     results_dir = os.path.join("evaluation", "results")
     os.makedirs(results_dir, exist_ok=True)
     safe_name = os.path.basename(checkpoint_path).replace(".pt", "").replace("/", "_")
@@ -179,7 +170,7 @@ def run_evaluation(config_path: str, checkpoint_path: str, device: str = "cpu"):
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(results, f, indent=2)
 
-                                       
+
     cases = []
     for ex, pred, ref in zip(examples, predictions, references):
         cases.append(
@@ -190,7 +181,7 @@ def run_evaluation(config_path: str, checkpoint_path: str, device: str = "cpu"):
                 "reference_sql": ref,
                 "predicted_sql": pred,
                 "normalized_prediction": pred,
-                "execution_success": ea is not None and ea > 0,               
+                "execution_success": ea is not None and ea > 0,
                 "execution_error": None,
             }
         )

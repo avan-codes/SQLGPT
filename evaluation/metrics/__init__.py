@@ -1,4 +1,4 @@
-                                
+
 
 from __future__ import annotations
 
@@ -16,17 +16,6 @@ def normalize_sql(
     collapse_whitespace: bool = True,
     strip_semicolon: bool = True,
 ) -> str:
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-       
     s = sql.strip()
     if collapse_whitespace:
         s = re.sub(r"\s+", " ", s)
@@ -43,7 +32,7 @@ def exact_match(
     normalize: bool = True,
 ) -> float:
 \
-                                    
+
     if not predictions:
         return 0.0
     matches = 0
@@ -67,7 +56,7 @@ def truncated_output_rate(
     max_new_tokens: Optional[int] = None,
     eos_token: str = "<|endoftext|>",
 ) -> float:
-                                                                                 
+
     if not predictions:
         return 0.0
     truncated = 0
@@ -81,7 +70,7 @@ def truncated_output_rate(
 
 
 def invalid_sql_rate(predictions: List[str]) -> float:
-                                                                   
+
     if not predictions:
         return 0.0
     sql_starts = ("SELECT", "WITH", "INSERT", "UPDATE", "DELETE", "CREATE", "DROP")
@@ -94,19 +83,19 @@ def invalid_sql_rate(predictions: List[str]) -> float:
 
 
 def perplexity_from_loss(loss: float) -> float:
-                                                                       
+
     return math.exp(min(loss, 20.0))
 
 
 def bleu_score(predictions: List[str], references: List[str]) -> float:
-                                                                                 
+
     try:
-        import sacrebleu                
+        import sacrebleu
 
         return sacrebleu.corpus_bleu(predictions, [references]).score / 100.0
     except Exception:
         pass
-                                                             
+
     if not predictions:
         return 0.0
     total = 0.0

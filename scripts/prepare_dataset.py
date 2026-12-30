@@ -1,24 +1,3 @@
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-   
-
 from __future__ import annotations
 
 import argparse
@@ -30,8 +9,8 @@ import sys
 from typing import Dict, List, Optional
 
 try:
-    import yaml                
-except Exception:                    
+    import yaml
+except Exception:
     yaml = None
 
 
@@ -50,7 +29,7 @@ def stable_id(prefix: str, question: str, sql: str, idx: int) -> str:
 
 
 def estimate_difficulty(sql: str) -> str:
-                                                                 
+
     upper = sql.upper()
     ops = ["SELECT", "WHERE", "JOIN", "GROUP BY", "ORDER BY", "HAVING", "UNION"]
     count = sum(upper.count(kw) for kw in ops)
@@ -91,14 +70,10 @@ def write_jsonl(records: List[Dict], path: str) -> None:
 
 
 def load_wikisql() -> List[Dict]:
-\
-\
-\
-       
     records: List[Dict] = []
     try:
-        import kagglehub                
-        from kagglehub import KaggleDatasetAdapter                
+        import kagglehub
+        from kagglehub import KaggleDatasetAdapter
         import pandas as pd
 
         df = kagglehub.load_dataset(
@@ -118,11 +93,11 @@ def load_wikisql() -> List[Dict]:
 
 
 def load_spider() -> List[Dict]:
-                                                                              
+
     records: List[Dict] = []
     try:
-        import kagglehub                
-        from kagglehub import KaggleDatasetAdapter                
+        import kagglehub
+        from kagglehub import KaggleDatasetAdapter
         import pandas as pd
 
         df = kagglehub.load_dataset(
@@ -161,7 +136,7 @@ def split_records(records: List[Dict], train_frac: float = 0.9, seed: int = 42):
     train_n = int(train_frac * n)
     train = shuffled[:train_n]
     val = shuffled[train_n:]
-                                                                             
+
     test_n = max(1, int(0.1 * len(val)))
     test = val[:test_n]
     val = val[test_n:]
@@ -192,12 +167,12 @@ def main():
         print(f"  Spider records: {len(spider_records)}")
         records.extend(spider_records)
 
-                                                                 
+
     if subset_limit and len(records) > subset_limit:
         records = records[:subset_limit]
         print(f"  Trimmed to subset limit: {subset_limit}")
 
-                                              
+
     before = len(records)
     records = deduplicate(records)
     print(f"  After dedup: {len(records)} (removed {before - len(records)})")
@@ -210,7 +185,7 @@ def main():
     write_jsonl(val, os.path.join(args.output_dir, "validation.jsonl"))
     write_jsonl(test, os.path.join(args.output_dir, "test.jsonl"))
 
-                                            
+
     manifest = {
         "source_wikisql": "shahrukhkhan/wikisql (train.csv)",
         "source_spider": "yuhaitw/spider (train.csv)" if use_spider else None,

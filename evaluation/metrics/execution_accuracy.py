@@ -1,4 +1,4 @@
-                                                                 
+
 
 from __future__ import annotations
 
@@ -12,12 +12,6 @@ def execution_accuracy(
     references: List[str],
     executor: SQLExecutor,
 ) -> float:
-\
-\
-\
-\
-\
-       
     if not predictions:
         return 0.0
     ok = 0
@@ -33,8 +27,8 @@ def execution_accuracy_with_reference(
     references: List[str],
     executor: SQLExecutor,
 ) -> float:
-\
-                                         
+
+
     if not predictions:
         return 0.0
     ok = 0
